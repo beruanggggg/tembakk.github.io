@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>YEAY JADIII</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    background:#000;
+    font-family:system-ui;
+  }
+
+  /* Tulisan di tengah */
+  .center-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    color:white;
+    font-size:40px;
+    font-weight:700;
+    text-shadow:0 0 12px rgba(255,255,255,.8);
+    text-align:center;
+    z-index:10;
+  }
+
+  /* Foto yang jatuh */
+  .falling{
+    position:fixed;
+    top:-150px;
+    width:400px;
+    height:400px;
+    background-size:cover;
+    background-position:center;
+    opacity:0.9;
+    animation: fall linear infinite;
+  }
+
+  /* Animasi jatuh */
+  @keyframes fall{
+    0%{ transform:translateY(-150px) rotate(0deg); }
+    100%{ transform:translateY(120vh) rotate(360deg); }
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- 🎵 AUTOPLAY MUSIK DI SINI -->
+<audio id="bgm" src="lagu.mp3" autoplay loop></audio>
+
+<div class="center-text">
+  I LOVE YOUUU💗<br>terima kasih yaaa sudah mau jadi pacar akuuu
+</div>
+
+<div class="center-text">
+  I LOVE YOUUU💗<br>terima kasih yaaa sudah mau jadi pacar akuuu
+</div>
+
+<script>
+    window.addEventListener("load", () => {
+    const audio = document.getElementById("bgm");
+    audio.play().catch(() => {
+      console.log("Autoplay diblokir, menunggu interaksi user.");
+    });
+  });
+
+  // Daftar foto (ganti dengan link atau file kamu sendiri)
+  const photos = [
+    "depan.jpg",
+    "fl.jpg",
+    "gelap.jpg",
+    "rumah_bwi.jpg",
+    "fl.jpg",
+    "pizza.jpg",
+    "firstdate.jpg",
+    "first2.jpg",
+    "jalan.jpeg",
+    "library.jpg",
+    "superindo.jpg",
+    "telkom.jpg",
+    "ecim.jpg",
+    "awal.jpg",
+    "batu.jpg",
+    "bengkel.jpg",
+    "rabu.jpg",
+    "sate.jpg",
+    "satee.jpg",
+    "telur.jpg",
+    "work.jpg",
+    "worok.jpg"
+  ];
+
+  function createFallingPhoto(){
+    const img = document.createElement("div");
+    img.classList.add("falling");
+
+    // Random foto
+    img.style.backgroundImage = `url(${photos[Math.floor(Math.random()*photos.length)]})`;
+
+    // Random posisi kiri
+    img.style.left = Math.random() * 90 + "vw";
+
+    // Random ukuran
+    const size = Math.random()*60 + 60; // 60–120px
+    img.style.width = size + "px";
+    img.style.height = size + "px";
+
+    // Random durasi jatuh
+    img.style.animationDuration = (Math.random()*4 + 5) + "s";
+
+    document.body.appendChild(img);
+  }
+
+  // Buat foto baru setiap 400ms
+  setInterval(createFallingPhoto, 400);
+</script>
+
+</body>
+</html>

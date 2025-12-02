@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Halooww</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff7fb;
+    font-family:system-ui, sans-serif;
+    color:rgb(241, 185, 185);
+    transition: opacity 1.5s ease; /* fade-out */
+  }
+
+  #text{
+    font-size:48px;
+    font-weight:700;
+    text-align:center;
+    max-width:90vw;
+    line-height:1.3;
+    white-space:pre-line;
+  }
+
+  /* class yang membuat layar menghilang */
+  .fade-out{
+    opacity:0;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="text">Loading...</div>
+
+<script>
+  const messages = [
+    "Halo Ignes👋🏻",
+    "kenalin, aku Wisnu",
+    "kita udah sering ngobrol kann??",
+    "kita juga udah jalan bareng jugaaa...",
+    "jadiiii........",
+    "dihari yang biasa biasa iniii",
+    "aku ingin kamu menjawab sebuah pertanyaan"
+  ];
+
+  let msgIndex = 0;
+  let charIndex = 0;
+  const speed = 100; // kecepatan huruf (ms)
+  const delayAfterFinish = 3000; // jeda sebelum kalimat berikutnya
+
+  const textEl = document.getElementById("text");
+
+  function typewriter(){
+    const currentMessage = messages[msgIndex];
+    textEl.textContent = currentMessage.substring(0, charIndex);
+    charIndex++;
+
+    if(charIndex <= currentMessage.length){
+      setTimeout(typewriter, speed);
+    } 
+    else {
+      setTimeout(()=>{
+        charIndex = 0;
+        msgIndex++;
+
+        if(msgIndex < messages.length){
+          typewriter();
+        } else {
+          // Semua teks sudah selesai → fade-out → redirect
+          startFadeAndRedirect();
+        }
+
+      }, delayAfterFinish);
+    }
+  }
+
+  function startFadeAndRedirect(){
+    document.body.classList.add("fade-out");
+
+    // waktu fade (1.5s) sesuai CSS
+    setTimeout(()=>{
+      window.location.href = "momenn.html"; // GANTI DENGAN HALAMAN TUJUAN
+    }, 2000);
+  }
+
+  typewriter();
+</script>
+
+</body>
+</html>
